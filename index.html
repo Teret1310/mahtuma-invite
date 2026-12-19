@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Для Махтумы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fdf8f5;
+      --bg-blush: #f8e8e6;
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --text-main: #4a3b3c;
+      --text-muted: #8a7577;
+      --accent-rose: #d9959e;
+      --accent-rose-dark: #c47a84;
+      --accent-soft: #f5dfe2;
+      --border-soft: rgba(217, 149, 158, 0.28);
+      --shadow-soft: 0 20px 50px rgba(154, 108, 114, 0.12);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(249, 223, 227, 0.9) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(246, 219, 210, 0.85) 0%, transparent 45%),
+        linear-gradient(160deg, var(--bg-cream) 0%, #fffaf8 50%, var(--bg-blush) 100%);
+      min-height: 100svh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 16px 36px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Едва заметные плавающие пятна фона */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 240px;
+      height: 240px;
+      background: #f5cdd3;
+      top: -60px;
+      right: -50px;
+    }
+
+    .orb-2 {
+      width: 220px;
+      height: 220px;
+      background: #f7dfd4;
+      bottom: -60px;
+      left: -60px;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(18px, 24px) scale(1.06); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      animation: pageEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 34px 24px 28px;
+      transition: var(--transition);
+    }
+
+    /* Главный экран */
+    .hero {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--accent-rose-dark);
+      background: rgba(245, 223, 226, 0.7);
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 7.5vw, 2.55rem);
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    /* Секции выбора */
+    .section {
+      margin-bottom: 26px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-rose-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option-btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 400;
+      padding: 13px 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(154, 108, 114, 0.04);
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent-rose);
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .option-btn.selected {
+      background: linear-gradient(135deg, #e5abb3 0%, #d58e98 100%);
+      border-color: transparent;
+      color: #ffffff;
+      font-weight: 500;
+      box-shadow: 0 8px 18px rgba(213, 142, 152, 0.35);
+      transform: translateY(-1px);
+    }
+
+    /* Поле календаря */
+    .date-wrapper {
+      position: relative;
+    }
+
+    .date-input {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      outline: none;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 48px;
+    }
+
+    .date-input:focus,
+    .date-input:hover {
+      border-color: var(--accent-rose);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(217, 149, 158, 0.14);
+    }
+
+    /* Кнопки ответа */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      appearance: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 500;
+      padding: 15px 20px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #de9ca5 0%, #c87b86 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(200, 123, 134, 0.34);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(200, 123, 134, 0.42);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text-main);
+      border-color: var(--accent-rose);
+    }
+
+    .error-hint {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #c25b68;
+      min-height: 20px;
+      margin-top: 10px;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: var(--transition);
+    }
+
+    .error-hint.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Экран результата */
+    .result-view {
+      display: none;
+      text-align: center;
+      padding: 10px 4px 4px;
+      animation: fadeScale 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .result-view.active {
+      display: block;
+    }
+
+    @keyframes fadeScale {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .result-badge {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f8e2e5 0%, #f1cfd4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-rose-dark);
+      font-size: 1.5rem;
+      box-shadow: 0 8px 20px rgba(200, 123, 134, 0.18);
+    }
+
+    .result-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .result-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .summary-box {
+      background: rgba(253, 248, 245, 0.9);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      text-align: left;
+      margin-bottom: 22px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(217, 149, 158, 0.28);
+      font-size: 0.92rem;
+      gap: 12px;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-key {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .summary-val {
+      color: var(--text-main);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .copy-note {
+      font-size: 0.82rem;
+      color: var(--accent-rose-dark);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: rgba(138, 117, 119, 0.72);
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 380px) {
+      .card {
+        padding: 28px 18px 24px;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <main class="container">
+    <div class="card">
+      <!-- Главный экран и выбор -->
+      <div id="inviteView">
+        <header class="hero">
+          <div class="eyebrow">красотка🤣</div>
+          <h1 class="hero-title">Прогуляемся? Давно тебя не видел) Ехехех</h1>
+          <p class="hero-sub">Махтума, выбери, как тебе будет удобнее</p>
+        </header>
+
+        <!-- 1. Место -->
+        <section class="section" aria-label="Выбор места">
+          <div class="section-label">
+            <span class="step-num">1</span>
+            <span>Куда пойдём</span>
+          </div>
+          <div class="options-grid" data-group="place">
+            <button type="button" class="option-btn" data-value="На прогулку">На прогулку</button>
+            <button type="button" class="option-btn" data-value="В уютное кафе">В уютное кафе</button>
+            <button type="button" class="option-btn" data-value="Выпить кофе">Выпить кофе</button>
+            <button type="button" class="option-btn" data-value="Выберем вместе">Выберем вместе</button>
+          </div>
+        </section>
+
+        <!-- 2. Дата -->
+        <section class="section" aria-label="Выбор даты">
+          <div class="section-label">
+            <span class="step-num">2</span>
+            <span>Какой день удобен</span>
+          </div>
+          <div class="date-wrapper">
+            <input type="date" id="datePicker" class="date-input" aria-label="Выбрать дату" />
+          </div>
+        </section>
+
+        <!-- 3. Время -->
+        <section class="section" aria-label="Выбор времени">
+          <div class="section-label">
+            <span class="step-num">3</span>
+            <span>В какое время</span>
+          </div>
+          <div class="options-grid" data-group="time">
+            <button type="button" class="option-btn" data-value="Днём">Днём</button>
+            <button type="button" class="option-btn" data-value="После обеда">После обеда</button>
+            <button type="button" class="option-btn" data-value="Вечером">Вечером</button>
+            <button type="button" class="option-btn" data-value="Решим вместе">Решим вместе</button>
+          </div>
+        </section>
+
+        <!-- Кнопки ответа -->
+        <div class="actions">
+          <button type="button" id="acceptBtn" class="btn-primary">С удовольствием</button>
+          <button type="button" id="laterBtn" class="btn-secondary">Давай договоримся позже</button>
+        </div>
+        <div id="errorHint" class="error-hint" role="alert"></div>
+      </div>
+
+      <!-- Экран положительного ответа -->
+      <div id="acceptView" class="result-view" aria-live="polite">
+        <div class="result-badge">✓</div>
+        <h2 class="result-title">Договорились, Махтума</h2>
+        <p class="result-text">Очень рад! Буду ждать нашу встречу. Вот что ты выбрала:</p>
+        <div class="summary-box">
+          <div class="summary-row">
+            <span class="summary-key">Куда</span>
+            <span class="summary-val" id="resPlace">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Дата</span>
+            <span class="summary-val" id="resDate">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Время</span>
+            <span class="summary-val" id="resTime">—</span>
+          </div>
+        </div>
+        <div class="actions" style="margin-top: 12px;">
+          <button type="button" id="copyBtn" class="btn-primary">Скопировать выбор</button>
+          <button type="button" id="backFromAccept" class="btn-secondary">Изменить выбор</button>
+        </div>
+        <div id="copyNote" class="copy-note"></div>
+      </div>
+
+      <!-- Экран "договоримся позже" -->
+      <div id="laterView" class="result-view" aria-live="polite">
+        <div class="result-badge">~</div>
+        <h2 class="result-title">Конечно, без проблем</h2>
+        <p class="result-text">
+          Никакой спешки. Когда появится настроение и свободное время — просто напиши мне, и мы обязательно всё спокойно обсудим. Хорошего тебе дня!
+        </p>
+        <div class="actions" style="margin-top: 12px;">
+          <button type="button" id="backFromLater" class="btn-secondary">Вернуться к выбору</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">Персональное приглашение</div>
+  </main>
+
+  <script>
+    (function () {
+      const state = {
+        place: '',
+        date: '',
+        time: ''
+      };
+
+      const inviteView = document.getElementById('inviteView');
+      const acceptView = document.getElementById('acceptView');
+      const laterView = document.getElementById('laterView');
+      const datePicker = document.getElementById('datePicker');
+      const errorHint = document.getElementById('errorHint');
+      const acceptBtn = document.getElementById('acceptBtn');
+      const laterBtn = document.getElementById('laterBtn');
+      const backFromAccept = document.getElementById('backFromAccept');
+      const backFromLater = document.getElementById('backFromLater');
+      const copyBtn = document.getElementById('copyBtn');
+      const copyNote = document.getElementById('copyNote');
+
+      const resPlace = document.getElementById('resPlace');
+      const resDate = document.getElementById('resDate');
+      const resTime = document.getElementById('resTime');
+
+      // Минимальная дата — сегодня
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      datePicker.min = `${yyyy}-${mm}-${dd}`;
+
+      // Обработка выбора места и времени
+      document.querySelectorAll('.options-grid').forEach((grid) => {
+        const group = grid.dataset.group;
+        const buttons = grid.querySelectorAll('.option-btn');
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            buttons.forEach((b) => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            state[group] = btn.dataset.value;
+            hideError();
+          });
+        });
+      });
+
+      // Обработка выбора даты
+      datePicker.addEventListener('change', (e) => {
+        state.date = e.target.value;
+        hideError();
+      });
+
+      function showError(message) {
+        errorHint.textContent = message;
+        errorHint.classList.add('visible');
+      }
+
+      function hideError() {
+        errorHint.classList.remove('visible');
+      }
+
+      function formatDateRu(isoDate) {
+        if (!isoDate) return '—';
+        const parts = isoDate.split('-');
+        const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return dateObj.toLocaleDateString('ru-RU', {
+          day: 'numeric',
+          month: 'long',
+          weekday: 'short'
+        });
+      }
+
+      function switchView(showEl) {
+        inviteView.style.display = 'none';
+        acceptView.classList.remove('active');
+        laterView.classList.remove('active');
+
+        if (showEl === inviteView) {
+          inviteView.style.display = 'block';
+        } else {
+          showEl.classList.add('active');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      acceptBtn.addEventListener('click', () => {
+        if (!state.place) {
+          showError('Выбери, пожалуйста, куда пойдём.');
+          return;
+        }
+        if (!state.date) {
+          showError('Выбери, пожалуйста, удобный день в календаре.');
+          return;
+        }
+        if (!state.time) {
+          showError('Выбери, пожалуйста, удобное время.');
+          return;
+        }
+
+        hideError();
+        resPlace.textContent = state.place;
+        resDate.textContent = formatDateRu(state.date);
+        resTime.textContent = state.time;
+        copyNote.textContent = '';
+        switchView(acceptView);
+      });
+
+      laterBtn.addEventListener('click', () => {
+        hideError();
+        switchView(laterView);
+      });
+
+      backFromAccept.addEventListener('click', () => {
+        switchView(inviteView);
+      });
+
+      backFromLater.addEventListener('click', () => {
+        switchView(inviteView);
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        const text = `Я за! Куда: ${state.place}. Дата: ${formatDateRu(state.date)}. Время: ${state.time}.`;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.focus();
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+          }
+          copyNote.textContent = 'Скопировано! Можешь отправить это сообщение мне.';
+        } catch (err) {
+          copyNote.textContent = 'Не удалось скопировать автоматически — просто сделай скриншот.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
